@@ -1,0 +1,56 @@
+{% extends "navbar.html" %}
+
+
+
+{% block body %}
+<br><br><br>
+<div class="container">
+    <h1 class="col-lg-6 offset-lg-3">Signup Page</h1>
+    <div class="container">
+<form class="col-lg-6 offset-lg-3" style="width: 500px;padding: 20px;background: #000000;border-radius: 10px;" action=" " method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+
+
+    <div class="mb-3">
+        <label for="exampleFormControlInput1" class="form-label">Username</label>
+        <input type="" name="username" class="form-control" id="exampleFormControlInput1" placeholder="name@example.com">
+    </div>
+    <div class="mb-3">
+        <label for="exampleFormControlInput1" class="form-label">First Name</label>
+        <input type="" name="first_name" class="form-control" id="exampleFormControlInput1" placeholder="name@example.com">
+    </div>
+    <div class="mb-3">
+        <label for="exampleFormControlInput1" class="form-label">Last Name</label>
+        <input type="text" name="last_name" class="form-control" id="exampleFormControlInput1" placeholder="name@example.com">
+    </div>
+    <div class="mb-3">
+        <label for="exampleFormControlInput1" class="form-label">Email</label>
+        <input type="email" name="email" class="form-control" id="exampleFormControlInput1" placeholder="name@example.com">
+    </div>
+    <div class="mb-3">
+        <label for="exampleFormControlInput1" class="form-label">Profile</label>
+        <input type="file" name="profile_picture" class="form-control" id="exampleFormControlInput1" placeholder="name@example.com">
+    </div>
+    
+    <div class="mb-3">
+        <label for="exampleFormControlTextarea1" class="form-label">Bio</label>
+        <textarea class="form-control" name="bio" id="exampleFormControlTextarea1" rows="3"></textarea>
+    </div>
+   <div class="mb-3">
+        <label for="exampleFormControlInput1" class="form-label">Password</label>
+        <input type="password" name="password" class="form-control" id="exampleFormControlInput1" placeholder="name@example.com">
+    </div>
+    <div class="mb-3">
+        <label for="exampleFormControlInput1" class="form-label">Confirm Password</label>
+        <input type="password" name="confirm_password" class="form-control" id="exampleFormControlInput1" placeholder="name@example.com">
+    </div>
+
+     <div class="mb-3">
+        <input class="btn btn-primary" type="submit" value="Create Account" id="">
+        <a style="text-decoration: none;" href="{% url 'loginPage' %}">Already Have an Account</a>
+    </div>
+
+</form>
+<br><br>
+</div></div>
+{% endblock body %}

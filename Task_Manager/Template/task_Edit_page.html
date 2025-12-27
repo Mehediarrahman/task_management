@@ -1,0 +1,125 @@
+{% extends "navbar.html" %}
+
+{% block body %}
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Task Manager</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 30px;
+      background-color: #f5f5f5;
+    }
+
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+
+    form {
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      margin-bottom: 30px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 8px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+
+    button {
+      background-color: #28a745;
+      color: white;
+      padding: 10px 16px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background-color: #218838;
+    }
+
+    table {
+      width: 90%;
+      margin: 0 auto;
+      border-collapse: collapse;
+      background-color: #fff;
+    }
+
+    th, td {
+      padding: 12px;
+      border: 1px solid #ccc;
+      text-align: left;
+    }
+
+    th {
+      background-color: #f0f0f0;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Task Manager</h1>
+
+  <form id="taskForm" method="POST" action=" ">
+    {% csrf_token %}
+    <label for="title">Title</label>
+    <input value="{{get_task_info.title}}"  type="text" name="title" id="title" required>
+
+    <label for="description">Description</label>
+    <textarea id="description" name="description" rows="3" required>{{get_task_info.description}}</textarea>
+
+    <label for="dueDate">Due Date</label>
+    <input value="{{get_task_info.due_date|date:'Y-m-d'}}" type="date" name="due_date" id="dueDate" required>
+
+    <label for="priority">Priority</label>
+    <select name="priority" id="priority">
+      <option value="">select</option>
+      <option value="Low"{% if get_task_info.priority == 'Low' %}selected{% endif %}>Low</option>
+      <option value="Medium"{% if get_task_info.priority == 'Medium' %}selected{% endif %}>Medium</option>
+      <option value="High"{% if get_task_info.priority == 'High' %}selected{% endif %}>High</option>
+    </select>
+
+    <label for="status">Status</label>
+    <select name="status" id="status">
+      <option value="">Select</option>
+      <option value="Pending" {% if get_task_info.status == 'Pending'  %}selected{% endif %}>Pending</option>
+      <option value="In-progress" {% if get_task_info.status == 'In-progress'  %}selected{% endif %}>In-progress</option>
+      <option value="Completed" {% if get_task_info.status == 'Completed'  %}selected{% endif %}>Completed</option>
+        
+      
+      
+    </select>
+    
+    <input type="submit" value="Add Task">
+  </form>
+
+ 
+
+</body>
+</html>
+
+  
+{% endblock body %}
+
+

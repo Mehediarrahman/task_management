@@ -1,0 +1,33 @@
+{% extends "navbar.html" %}
+
+
+
+{% block body %}
+<br><br><br>
+<div class="container ">
+    <h1 class="col-lg-6 offset-lg-3">Login Page</h1>
+    <div class="container">
+<form class="col-lg-6 offset-lg-3 shadow-lg" style="width: 500px;padding: 20px;background: #552222;border-radius: 10px;" action=" " method="post">
+    {% csrf_token %}
+
+    <div class="mb-3">
+        <label for="exampleFormControlInput1" class="form-label">Username</label>
+        <input type="" name="username" class="form-control" id="exampleFormControlInput1" placeholder="name@example.com">
+    </div>
+    
+   <div class="mb-3">
+        <label for="exampleFormControlInput1" class="form-label">Password</label>
+        <input type="password" name="password" class="form-control" id="exampleFormControlInput1" placeholder="name@example.com">
+    </div>
+    
+
+     <div class="mb-3">
+        <input class="btn btn-primary" type="submit" value="Login" id="">
+    </div>
+
+    <a style="text-decoration: none;" href="{% url 'signupPage' %}">Create an acoount</a>
+
+</form>
+<br><br>
+</div></div>
+{% endblock body %}
